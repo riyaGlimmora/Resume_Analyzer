@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    @apply bg-ink text-paper font-body;
+  }
+
+  /* Visible keyboard focus, kept even though the rest of the palette is dark */
+  :focus-visible {
+    outline: 2px solid theme('colors.signal');
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .skill-chip-present {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-signal/40 bg-signal/10 px-3 py-1 text-sm text-signal;
+  }
+  .skill-chip-missing {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-dashed border-gap/50 bg-transparent px-3 py-1 text-sm text-gap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
