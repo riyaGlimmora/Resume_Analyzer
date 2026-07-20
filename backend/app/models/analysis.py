@@ -13,6 +13,8 @@ class Analysis(Document):
     missing_skills: list[str] = Field(default_factory=list)
     suggested_improvements: list[str] = Field(default_factory=list)
     resume_score: int = Field(ge=0, le=100)
+    ats_score: int = Field(default=0, ge=0, le=100)
+    ats_notes: list[str] = Field(default_factory=list)
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
     class Settings:

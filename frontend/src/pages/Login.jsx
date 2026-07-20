@@ -36,7 +36,7 @@ export default function Login() {
           <p className="mt-1 text-sm text-paper/50">Sign in to review your resume and prep for interviews.</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="rounded-xl border border-white/10 bg-inkraised p-6">
+        <form onSubmit={handleSubmit} className="rounded-xl border border-line/10 bg-inkraised p-6">
           {error && (
             <p className="mb-4 rounded-md border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger">
               {error}
@@ -49,7 +49,7 @@ export default function Login() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mb-4 w-full rounded-md border border-white/10 bg-ink px-3 py-2 text-sm text-paper outline-none focus:border-signal"
+            className="mb-4 w-full rounded-md border border-line/10 bg-ink px-3 py-2 text-sm text-paper outline-none focus:border-signal"
             placeholder="you@example.com"
           />
 
@@ -59,14 +59,14 @@ export default function Login() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mb-6 w-full rounded-md border border-white/10 bg-ink px-3 py-2 text-sm text-paper outline-none focus:border-signal"
+            className="mb-6 w-full rounded-md border border-line/10 bg-ink px-3 py-2 text-sm text-paper outline-none focus:border-signal"
             placeholder="••••••••"
           />
 
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-md bg-signal py-2 text-sm font-medium text-ink transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="w-full rounded-md bg-signal py-2 text-sm font-medium text-oncolor transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {submitting ? 'Signing in…' : 'Sign in'}
           </button>

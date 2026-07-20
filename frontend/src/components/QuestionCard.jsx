@@ -10,7 +10,7 @@ export default function QuestionCard({ question }) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="rounded-lg border border-white/10 bg-inkraised p-4">
+    <div className="rounded-lg border border-line/10 bg-inkraised p-4">
       <div className="flex items-start justify-between gap-3">
         <p className="font-body text-sm text-paper">{question.question}</p>
         <span
@@ -30,7 +30,7 @@ export default function QuestionCard({ question }) {
       </button>
 
       {expanded && (
-        <p className="mt-2 border-t border-white/10 pt-2 text-sm text-paper/70">
+        <p className="mt-2 border-t border-line/10 pt-2 text-sm text-paper/70">
           {question.modelAnswerOrHint || question.model_answer_or_hint}
         </p>
       )}

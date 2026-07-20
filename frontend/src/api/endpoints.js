@@ -31,4 +31,6 @@ export const interviewApi = {
 
 export const dashboardApi = {
   get: (resumeId) => api.get(`/api/dashboard/${resumeId}`),
+  downloadReport: (resumeId) =>
+    api.get(`/api/dashboard/${resumeId}/report`, { responseType: 'blob' }),
 };

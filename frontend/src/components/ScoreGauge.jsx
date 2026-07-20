@@ -11,7 +11,12 @@ export default function ScoreGauge({ score = 0, size = 160 }) {
   const clamped = Math.max(0, Math.min(100, score));
   const offset = circumference - (clamped / 100) * circumference;
 
-  const color = clamped >= 70 ? '#4FD1D9' : clamped >= 40 ? '#E8A94C' : '#E36262';
+  const color =
+    clamped >= 70
+      ? 'rgb(var(--c-signal))'
+      : clamped >= 40
+      ? 'rgb(var(--c-gap))'
+      : 'rgb(var(--c-danger))';
 
   return (
     <div className="relative" style={{ width: size, height: size }}>
@@ -21,7 +26,7 @@ export default function ScoreGauge({ score = 0, size = 160 }) {
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="rgba(255,255,255,0.08)"
+          stroke="rgb(var(--c-line) / 0.08)"
           strokeWidth={strokeWidth}
         />
         <circle

@@ -34,6 +34,8 @@ async def create_analysis(resume_id: PydanticObjectId, current_user: User = Depe
         missing_skills=result.get("missingSkills", []),
         suggested_improvements=result.get("suggestedImprovements", []),
         resume_score=result.get("resumeScore", 0),
+        ats_score=result.get("atsScore", 0),
+        ats_notes=result.get("atsNotes", []),
     )
     await analysis_doc.insert()
 

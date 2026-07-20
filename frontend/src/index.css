@@ -3,9 +3,40 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    /* Dark theme (default) — deep ink background, warm-white text */
+    --c-ink: 18 21 28;
+    --c-inkraised: 27 31 41;
+    --c-paper: 247 245 241;
+    --c-papermuted: 237 234 226;
+    --c-signal: 79 209 217;
+    --c-signaldim: 46 142 147;
+    --c-gap: 232 169 76;
+    --c-danger: 227 98 98;
+    --c-line: 255 255 255;
+    --c-oncolor: 10 12 16;
+  }
+
+  html.light {
+    /* Light theme — paper-white background, ink text. Accent colors are
+       darkened slightly from their dark-mode values to keep sufficient
+       contrast against a white surface. */
+    --c-ink: 250 249 246;
+    --c-inkraised: 255 255 255;
+    --c-paper: 18 21 28;
+    --c-papermuted: 60 60 60;
+    --c-signal: 32 122 128;
+    --c-signaldim: 79 209 217;
+    --c-gap: 168 111 30;
+    --c-danger: 190 55 55;
+    --c-line: 0 0 0;
+    --c-oncolor: 255 255 255;
+  }
+
   html,
   body {
     @apply bg-ink text-paper font-body;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   /* Visible keyboard focus, kept even though the rest of the palette is dark */

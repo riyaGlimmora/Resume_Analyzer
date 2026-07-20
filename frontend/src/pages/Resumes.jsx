@@ -73,7 +73,7 @@ export default function Resumes() {
             <p className="mt-1 text-sm text-paper/50">Upload a resume to get AI analysis and interview prep.</p>
           </div>
 
-          <label className="cursor-pointer rounded-md bg-signal px-4 py-2 text-sm font-medium text-ink transition-opacity hover:opacity-90">
+          <label className="cursor-pointer rounded-md bg-signal px-4 py-2 text-sm font-medium text-oncolor transition-opacity hover:opacity-90">
             {uploading ? 'Uploading…' : '+ Upload resume'}
             <input
               ref={fileInputRef}
@@ -95,7 +95,7 @@ export default function Resumes() {
         {loading ? (
           <p className="font-mono text-sm text-paper/40">Loading…</p>
         ) : resumes.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-white/15 px-6 py-16 text-center">
+          <div className="rounded-xl border border-dashed border-line/15 px-6 py-16 text-center">
             <p className="text-paper/60">No resumes yet.</p>
             <p className="mt-1 text-sm text-paper/40">Upload a PDF to get started — analysis takes a few seconds.</p>
           </div>
@@ -105,7 +105,7 @@ export default function Resumes() {
               <button
                 key={resume.id}
                 onClick={() => navigate(`/resumes/${resume.id}`)}
-                className="group relative rounded-xl border border-white/10 bg-inkraised p-4 text-left transition-colors hover:border-signal/40"
+                className="group relative rounded-xl border border-line/10 bg-inkraised p-4 text-left transition-colors hover:border-signal/40"
               >
                 <p className="truncate pr-6 font-medium text-paper">{resume.originalFileName}</p>
                 <p className={`mt-1 font-mono text-xs uppercase tracking-wider ${statusStyles[resume.status] || 'text-paper/40'}`}>

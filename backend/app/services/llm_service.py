@@ -41,7 +41,8 @@ def _parse_json_response(raw: str) -> dict:
 
 def analyze_resume(resume_text: str) -> dict:
     """Analyzes resume text and returns structured feedback."""
-    system_prompt = """You are an expert technical recruiter and resume reviewer.
+    system_prompt = """You are an expert technical recruiter and resume reviewer, with additional expertise in
+Applicant Tracking System (ATS) compatibility.
 Analyze the resume text provided and respond with ONLY a JSON object, no preamble, no markdown fences.
 The JSON must have exactly this shape:
 {
@@ -50,8 +51,16 @@ The JSON must have exactly this shape:
   "strengths": ["strength1", "strength2", ...],
   "missingSkills": ["gap1", "gap2", ...],
   "suggestedImprovements": ["improvement1", "improvement2", ...],
-  "resumeScore": <integer 0-100 reflecting overall resume quality>
-}"""
+  "resumeScore": <integer 0-100 reflecting overall resume quality (content, clarity, impact)>,
+  "atsScore": <integer 0-100 reflecting specifically how well this resume would parse and rank in an
+    Applicant Tracking System — consider use of standard section headers, absence of tables/columns/images
+    that ATS parsers struggle with, keyword alignment with the candidate's apparent target roles, and
+    standard file-friendly formatting (note: you are seeing extracted text, so infer likely formatting
+    risk from structure/spacing artifacts in the text itself)>,
+  "atsNotes": ["specific ATS-related observation 1", "specific ATS-related observation 2", ...]
+}
+atsScore and resumeScore measure different things and are often NOT the same number — a resume can be
+well-written (high resumeScore) but ATS-unfriendly (low atsScore) due to formatting, or vice versa."""
 
     user_prompt = f"Resume text:\n\n{resume_text}"
 
